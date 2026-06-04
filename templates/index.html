@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Indian Philosophy Chatbot</title>
+</head>
+<body>
+
+<h1>Indian Philosophy Chatbot</h1>
+
+<input type="text" id="msg">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+<div id="chat"></div>
+
+<script>
+
+async function sendMessage(){
+
+let msg=document.getElementById("msg").value;
+
+let response=await fetch("/chat",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+message:msg
+})
+});
+
+let data=await response.json();
+
+document.getElementById("chat").innerHTML +=
+"<p><b>You:</b> "+msg+"</p>" +
+"<p><b>Bot:</b> "+data.response+"</p>";
+}
+
+</script>
+
+</body>
+</html>
